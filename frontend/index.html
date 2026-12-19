@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>语音账本与明日备料 · 陶仙居</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js">
+</script>
+<body class="app18">
+<header>
+<strong>
+<i>陶</i>陶仙居　<span>收支与备料</span>
+</strong>
+<button id="themeToggle" type="button">深色模式</button>
+</header>
+<main inert>
+<div class="heading">
+<div>
+<h1>语音账本</h1>
+<small>把今天的流水说清楚，算好明天该买的量。</small>
+</div>
+<aside id="state" role="status">读取中…</aside>
+</div>
+<div role="status" id="note">
+</div>
+<div class="refine" id="workViews">
+<button class="primary" onclick="workView(0)">总览</button>
+<button onclick="workView(1)">录入收支</button>
+<button onclick="workView(2)">明日采购</button>
+<button onclick="workView(3)">查账导出</button>
+</div>
+<section class="hero row" id="report">
+</section>
+<div class="grid">
+<div>
+<section class="stack">
+<h2>今日流水</h2>
+<small id="how">独立账本含 30 天样例。录音或输入文字，核对后入账。</small>
+<textarea rows="3" id="line" maxlength="180" aria-label="口述账目" placeholder="例如，卖了三碗鱼籽炸酱面，买青菜花了二十五元">
+</textarea>
+<div class="row">
+<button id="mic" onclick="listen()">开始录音</button>
+<button id="importAudio" onclick="document.getElementById('soundFile').click()">导入录音</button>
+<input hidden type="file" id="soundFile" accept="audio/*,.m4a,.wav,.mp3,.webm">
+<button class="primary" id="parseBill" onclick="parse()">解析账目</button>
+</div>
+<small id="micNote" role="status">音频交给本服务离线识别，限 45 秒，不保存原声。</small>
+<div id="check">
+</div>
+<details>
+<summary>菜品与示例句</summary>
+<p id="menu">
+</p>卖了牛肉面五碗，买青菜花了25块</details>
+</section>
+<section>
+<h2>明日备料</h2>
+<select id="weather" aria-label="天气" onchange="render()">
+<option value="1">多云 · 原量</option>
+<option value="1.1">晴天 · 加 10%</option>
+<option value=".85">雨天 · 减 15%</option>
+</select>
+<div class="refine">
+<label>余面条（kg）<input type="number" id="flour" min="0" step="0.1" value="0" oninput="render()">
+</label>
+<label>余鱼籽（g）<input type="number" id="roe" min="0" value="0" oninput="render()">
+</label>
+<select id="reserve" aria-label="安全余量" onchange="render()">
+<option value="1">不加余量</option>
+<option value="1.05">余量 5%</option>
+<option value="1.1">余量 10%</option>
+<option value="1.2">余量 20%</option>
+</select>
+</div>
+<div id="suggest">
+</div>
+<button onclick="exportPrep()">下载明日备料单</button>
+</section>
+</div>
+<div>
+<section>
+<div class="row">
+<h2>近 30 天</h2>
+<select id="period" aria-label="报表周期" onchange="render()">
+<option value="1">单日</option>
+<option value="7">截至所选日近 7 天</option>
+</select>
+<select id="day" aria-label="报表日期" onchange="render()">
+</select>
+</div>
+<p id="compareSales">
+</p>
+<div id="chart">
+</div>
+<div class="axis">
+<span>29 天前</span>
+<span>今天</span>
+</div>
+<button onclick="exportRows()">导出所选月 CSV</button>
+<div class="refine">
+<select aria-label="流水类型" id="flow" onchange="render()">
+<option>全部流水</option>
+<option>销售收入</option>
+<option>采购支出</option>
+</select>
+<output id="flowResult">
+</output>
+</div>
+<div id="history">
+</div>
+</section>
+<button onclick="resetDemo()">恢复模拟账本</button>
+</div>
+</div>
+</main>
+<script src="app.js">
+</script>
+</body>
+</html>
